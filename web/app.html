@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>猜影视卡 · 网页预览</title>
+<style>
+:root{--bg:#F7F3EC;--card:#fff;--ink:#2B2A33;--sub:#8C8794;--line:#ECE6DC;--ok:#3FB27F;--bad:#E86A5E;--c:#FF7A59;--soft:#FFEDE6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#E9E3D8;color:var(--ink);font-family:-apple-system,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif}
+.phone{max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);height:48px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px}
+.back{position:absolute;left:8px;font-size:26px;padding:0 10px;cursor:pointer;color:var(--ink)}
+.wrap{padding:16px 18px 40px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 4px 16px rgba(60,40,20,.06)}
+.tap{cursor:pointer;transition:transform .12s,opacity .12s}.tap:active{transform:scale(.98);opacity:.85}
+.h1{font-size:26px;font-weight:700}.h2{font-size:14px;color:var(--sub);margin-top:4px}
+.stats{display:flex;align-items:center;padding:16px 8px;margin-top:16px}.stat{flex:1;text-align:center}
+.num{font-size:22px;font-weight:700}.lab{font-size:12px;color:var(--sub);margin-top:3px}.sep{width:1px;height:28px;background:var(--line)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 4px 10px;font-size:17px;font-weight:700}.sec small{font-size:12px;color:var(--sub);font-weight:400}
+.decks{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.deck{padding:14px}.icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.dn{font-size:16px;font-weight:700;margin-top:10px}.dd{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.45;height:32px;overflow:hidden}
+.bar{height:5px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;transition:width .4s}
+.dm{font-size:11px;color:var(--sub);margin-top:6px}
+.review{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;margin-top:6px}.rt{font-size:16px;font-weight:700}.rs{font-size:12px;color:var(--sub);margin-top:3px}
+.head{display:flex;justify-content:space-between;align-items:center}.tag{font-size:12px;padding:4px 11px;border-radius:12px;background:var(--soft);color:var(--c);font-weight:600}
+.count{font-size:13px;color:var(--sub)}.prog{height:4px;border-radius:2px;background:var(--line);margin-top:12px;overflow:hidden}.prog i{display:block;height:100%;background:var(--c);transition:width .35s}
+.board{margin-top:16px;padding:18px 16px 14px}.hint{font-size:13px;color:var(--sub);margin-bottom:10px;min-height:18px}
+.line{display:flex;padding:11px 0;border-top:1px dashed var(--line)}.line:first-of-type{border-top:none}
+.no{width:22px;height:22px;flex-shrink:0;border-radius:11px;background:var(--line);color:var(--sub);font-size:11px;display:flex;align-items:center;justify-content:center;margin:2px 10px 0 0}
+.line.show .no{background:var(--soft);color:var(--c);font-weight:700}.txt{font-size:16px;line-height:1.6}.line.show .txt{animation:fade .35s ease-out}.mute{color:#C9C3BA;letter-spacing:4px}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.reveal{margin-top:8px;padding:12px 14px;border-radius:12px;animation:fade .3s}.reveal.ok{background:#E6F5EE}.reveal.bad{background:#FCEBE8}
+.r1{font-size:13px;font-weight:700}.ok .r1{color:var(--ok)}.bad .r1{color:var(--bad)}.r2{font-size:16px;font-weight:700;margin-top:3px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{text-align:center;padding:15px 6px;border-radius:12px;background:var(--card);font-size:15px;font-weight:600;box-shadow:0 3px 10px rgba(60,40,20,.05);transition:all .2s}
+.opt.right{background:var(--ok);color:#fff}.opt.wrong{background:var(--bad);color:#fff}.opt.dim{opacity:.45}
+.more{text-align:center;font-size:14px;color:var(--c);padding:14px;font-weight:600;cursor:pointer}.more.off{color:var(--sub);font-weight:400}
+.btn{display:flex;align-items:center;justify-content:center;height:50px;border-radius:25px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;margin-top:16px;border:none;width:100%;cursor:pointer}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:12px}
+.hero{text-align:center;padding:28px 16px 24px}.badge{font-size:48px}.rank{font-size:17px;font-weight:700;margin-top:6px}
+.score{font-size:52px;font-weight:800;color:var(--c);margin-top:4px}.score small{font-size:16px;color:var(--sub);font-weight:400}.meta{font-size:13px;color:var(--sub)}
+.list{padding:4px 14px}.row{display:flex;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.row:first-child{border-top:none}
+.mark{width:22px;height:22px;border-radius:11px;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:10px}.mark.ok{background:var(--ok)}.mark.bad{background:var(--bad)}
+.rm{flex:1;min-width:0}.rt2{font-size:15px;font-weight:600}.rs2{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:4px;margin-right:11px;flex-shrink:0}.item{display:flex;align-items:center;padding:14px;margin-bottom:9px}
+.empty{text-align:center;padding-top:100px}.home{text-align:center;color:var(--sub);font-size:14px;margin-top:16px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 16px;border-radius:8px;font-size:14px}
+</style></head><body><div class="phone"><div class="nav"><span class="back" id="back" hidden>‹</span><span id="title">猜影视卡</span></div><div class="wrap" id="app"></div></div>
+<script>
+/*__DECKS__*/
+const K='wm_progress_v1',ST='wm_stats_v1'
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}}
+const key=(d,a)=>d+'|'+a, prog=()=>ls.get(K)||{}, stats=()=>ls.get(ST)||{total:0,right:0,streak:0,lastDay:''}
+function record(d,a,right){const p=prog(),r=p[key(d,a)]||{seen:0,right:0,wrong:false};r.seen++;if(right)r.right++;r.wrong=!right;r.t=Date.now();p[key(d,a)]=r;ls.set(K,p)
+ const s=stats(),today=new Date().toDateString();if(s.lastDay!==today){s.streak=s.lastDay===new Date(Date.now()-864e5).toDateString()?s.streak+1:1;s.lastDay=today}s.total++;if(right)s.right++;ls.set(ST,s)}
+const mastered=d=>{const p=prog();return d.items.filter(i=>{const r=p[key(d.id,i.answer)];return r&&r.right>0&&!r.wrong}).length}
+const wrongList=()=>{const p=prog(),o=[];DECKS.forEach(d=>d.items.forEach(i=>{const r=p[key(d.id,i.answer)];if(r&&r.wrong)o.push({...i,deckId:d.id,deckName:d.name,color:d.color,t:r.t})}));return o.sort((a,b)=>b.t-a.t)}
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const getDeck=id=>DECKS.find(d=>d.id===id)
+const withOpts=(it,pool)=>({...it,options:shuffle(shuffle(pool.filter(t=>t!==it.answer)).slice(0,3).concat(it.answer))})
+function deckRound(id){const d=getDeck(id),pool=d.items.map(i=>i.answer),p=prog(),rk=i=>{const r=p[key(id,i.answer)];return !r?0:r.wrong?1:2}
+ return shuffle(shuffle(d.items).sort((a,b)=>rk(a)-rk(b)).slice(0,10)).map(i=>withOpts({...i,deckId:id},pool))}
+const reviewRound=()=>shuffle(wrongList().slice(0,10)).map(i=>withOpts(i,getDeck(i.deckId).items.map(x=>x.answer)))
+const $app=document.getElementById('app'),$t=document.getElementById('title'),$b=document.getElementById('back')
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+function nav(title,back){$t.textContent=title;$b.hidden=!back;window.scrollTo(0,0)}
+$b.onclick=()=>home()
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1500)}
+
+function home(){nav('猜影视卡',false);const s=stats(),w=wrongList().length,tot=DECKS.reduce((n,d)=>n+d.items.length,0)
+ $app.innerHTML=`<div class="h1">今天刷几张？</div><div class="h2">一句台词，认出一部剧</div>
+ <div class="stats card"><div class="stat"><div class="num">${s.streak}</div><div class="lab">连续天数</div></div><div class="sep"></div><div class="stat"><div class="num">${s.total}</div><div class="lab">累计刷题</div></div><div class="sep"></div><div class="stat"><div class="num">${s.total?Math.round(s.right/s.total*100):0}%</div><div class="lab">正确率</div></div></div>
+ <div class="sec">词书<small>${tot} 部作品</small></div><div class="decks">${DECKS.map(d=>{const m=mastered(d),pc=Math.round(m/d.items.length*100);return`<div class="deck card tap" data-id="${d.id}"><div class="icon" style="background:${d.soft}">${d.emoji}</div><div class="dn">${d.name}</div><div class="dd">${d.desc}</div><div class="bar"><i style="width:${pc}%;background:${d.color}"></i></div><div class="dm">已掌握 ${m}/${d.items.length}</div></div>`}).join('')}</div>
+ <div class="review card tap" id="rv"><div><div class="rt">📒 错题本</div><div class="rs">${w?w+' 部待复习':'暂时没有错题，厉害'}</div></div><div style="font-size:24px;color:var(--sub)">›</div></div>`
+ $app.querySelectorAll('.deck').forEach(e=>e.onclick=()=>play(e.dataset.id));document.getElementById('rv').onclick=review}
+
+let G
+function play(id){const rv=id==='__review',d=rv?null:getDeck(id),round=rv?reviewRound():deckRound(id)
+ if(!round.length)return toast('没有题目啦')
+ G={id,rv,round,idx:0,score:0,log:[],name:rv?'错题复习':d.name,color:rv?'#FF7A59':d.color,soft:rv?'#FFEDE6':d.soft}
+ document.documentElement.style.setProperty('--c',G.color);document.documentElement.style.setProperty('--soft',G.soft);nav(G.name,true);load(0)}
+function load(i){Object.assign(G,{idx:i,shown:1,answered:false,picked:''});draw()}
+function draw(){const q=G.round[G.idx],n=G.round.length
+ $app.innerHTML=`<div class="head"><div class="tag">${G.name}</div><div class="count">${G.idx+1} / ${n}</div></div><div class="prog"><i style="width:${(G.idx+(G.answered?1:0))/n*100}%"></i></div>
+ <div class="board card"><div class="hint">${G.answered?'':'这些台词出自哪部'+(q.type.includes('影')?'电影':'作品')+'？'}</div>
+ ${q.lines.map((l,i)=>`<div class="line ${i<G.shown?'show':''}"><div class="no">${i+1}</div><div class="txt ${i<G.shown?'':'mute'}">${i<G.shown?esc(l):'· · ·'}</div></div>`).join('')}
+ ${G.answered?`<div class="reveal ${G.right?'ok':'bad'}"><div class="r1">${G.right?'答对了 +'+G.gain:'差一点'}</div><div class="r2">《${esc(q.answer)}》${q.year?' · '+q.year:''} · ${q.type}</div></div>`:''}</div>
+ <div class="opts">${q.options.map(o=>`<div class="opt ${G.answered?'':'tap'} ${G.answered&&o===q.answer?'right':''} ${G.answered&&o===G.picked&&o!==q.answer?'wrong':''} ${G.answered&&o!==q.answer&&o!==G.picked?'dim':''}" data-o="${esc(o)}">${esc(o)}</div>`).join('')}</div>
+ ${G.answered?`<button class="btn" id="nx">${G.idx+1<n?'下一张':'看看成绩'}</button>`:`<div class="more ${G.shown>=4?'off':''}" id="mr">${G.shown<4?'再看一句 · 这题最多 '+(4-G.shown)+' 分':'台词已全部揭晓'}</div>`}`
+ $app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>pick(e.dataset.o))
+ const mr=document.getElementById('mr');if(mr)mr.onclick=()=>{if(G.shown<4){G.shown++;draw()}}
+ const nx=document.getElementById('nx');if(nx)nx.onclick=()=>G.idx+1<n?load(G.idx+1):result()}
+function pick(o){if(G.answered)return;const q=G.round[G.idx],right=o===q.answer,gain=right?5-G.shown:0
+ if(navigator.vibrate)navigator.vibrate(right?15:40);record(q.deckId,q.answer,right)
+ Object.assign(G,{answered:true,picked:o,right,gain,shown:4,score:G.score+gain});G.log.push({answer:q.answer,right,first:q.lines[0]});draw()}
+function result(){nav('本轮成绩',true);const c=G.log.filter(x=>x.right).length,p=G.score/(G.round.length*4)
+ const r=p>=.75?['🏆','影视活字典']:p>=.5?['🍿','资深剧迷']:p>=.25?['📺','偶尔追剧']:['🙈','该补剧啦']
+ $app.innerHTML=`<div class="hero card"><div class="badge">${r[0]}</div><div class="rank">${r[1]}</div><div class="score">${G.score}<small> 分</small></div><div class="meta">${G.name} · 答对 ${c} / ${G.round.length}</div></div>
+ <div class="sec">本轮回顾</div><div class="list card">${G.log.map(x=>`<div class="row"><div class="mark ${x.right?'ok':'bad'}">${x.right?'✓':'✕'}</div><div class="rm"><div class="rt2">《${esc(x.answer)}》</div><div class="rs2">${esc(x.first)}</div></div></div>`).join('')}</div>
+ <button class="btn" id="sh">复制分享语</button><button class="btn ghost" id="ag">再刷一组</button><div class="home" id="hm">回到词书</div>`
+ document.getElementById('sh').onclick=()=>{const t=`我在「${G.name}」拿了 ${G.score} 分，${r[1]}！你来？ ${location.href}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('已复制，去发给朋友吧'),()=>toast(t))}
+ document.getElementById('ag').onclick=()=>play(G.id);document.getElementById('hm').onclick=home}
+function review(){nav('错题本',true);const l=wrongList()
+ $app.innerHTML=l.length?`<div style="font-size:13px;color:var(--sub);margin:0 4px 10px">共 ${l.length} 部待复习</div>${l.map(i=>`<div class="item card"><div class="dot" style="background:${i.color}"></div><div class="rm"><div class="rt2">《${esc(i.answer)}》<span style="font-size:11px;color:var(--sub);font-weight:400;margin-left:5px">${i.deckName}</span></div><div class="rs2">${esc(i.lines[3])}</div></div></div>`).join('')}<button class="btn" id="st">复习错题</button>`
+ :`<div class="empty"><div style="font-size:50px">🎉</div><div style="font-size:17px;font-weight:700;margin-top:10px">错题本是空的</div><div style="font-size:13px;color:var(--sub);margin-top:6px">答错的作品会自动收进来，答对一次就移出</div></div>`
+ const st=document.getElementById('st');if(st)st.onclick=()=>play('__review')}
+home()
+</script></body></html>
