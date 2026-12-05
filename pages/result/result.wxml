@@ -1,0 +1,7 @@
+<view class="container res">
+  <view class="big">{{score}} 分</view>
+  <view class="line">答对 {{correct}} / {{total}} 题</view>
+  <view class="rank">{{rank}}</view>
+  <button class="btn" open-type="share">发到群里考考朋友</button>
+  <button class="btn-ghost" bindtap="again">再来一局</button>
+</view>

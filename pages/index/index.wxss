@@ -1,0 +1,6 @@
+.home { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.logo { font-size: 120rpx; }
+.title { font-size: 64rpx; font-weight: 800; margin-top: 16rpx; }
+.sub { font-size: 28rpx; color: #b8b8cc; margin-top: 16rpx; }
+.best { margin-top: 48rpx; color: #ffb400; font-size: 32rpx; }
+.rule { margin-top: 40rpx; font-size: 24rpx; color: #8888a0; }

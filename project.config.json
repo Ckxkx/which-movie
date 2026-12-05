@@ -1,0 +1,7 @@
+{
+  "appid": "touristappid",
+  "projectname": "which-movie",
+  "compileType": "miniprogram",
+  "setting": { "es6": true, "minified": true, "postcss": true },
+  "libVersion": "3.0.0"
+}

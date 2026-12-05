@@ -1,0 +1,4 @@
+.res { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.big { font-size: 120rpx; font-weight: 800; color: #ffb400; }
+.line { font-size: 32rpx; margin-top: 16rpx; }
+.rank { font-size: 36rpx; margin-top: 32rpx; }

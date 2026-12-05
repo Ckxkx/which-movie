@@ -1,0 +1,8 @@
+<view class="container home">
+  <view class="logo">🎬</view>
+  <view class="title">猜影视卡</view>
+  <view class="sub">四句台词，一句一句揭晓，越早猜中分越高</view>
+  <view class="best">最高分：{{best}}</view>
+  <button class="btn" bindtap="start">开始挑战</button>
+  <view class="rule">第 1 句猜中 4 分，第 2 句 3 分，第 3 句 2 分，第 4 句 1 分</view>
+</view>

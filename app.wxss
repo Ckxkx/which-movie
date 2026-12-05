@@ -1,0 +1,4 @@
+page { background: #1b1b2f; color: #f4f4f8; font-family: -apple-system, "PingFang SC", sans-serif; }
+.container { padding: 48rpx 40rpx; min-height: 100vh; box-sizing: border-box; }
+.btn { background: #ffb400; color: #1b1b2f; border-radius: 48rpx; font-weight: 700; margin-top: 32rpx; }
+.btn-ghost { background: transparent; color: #ffb400; border: 2rpx solid #ffb400; border-radius: 48rpx; margin-top: 24rpx; }

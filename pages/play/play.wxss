@@ -1,0 +1,10 @@
+.top { display: flex; justify-content: space-between; font-size: 26rpx; color: #b8b8cc; }
+.score { color: #ffb400; font-weight: 700; }
+.cards { margin-top: 32rpx; }
+.card { background: #2a2a45; border-radius: 20rpx; padding: 28rpx; margin-bottom: 20rpx; font-size: 30rpx; line-height: 1.5; min-height: 44rpx; }
+.card.on { background: #fff7e0; color: #1b1b2f; }
+.locked { color: #6b6b88; font-size: 26rpx; }
+.options { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 24rpx; }
+.opt { width: 48%; box-sizing: border-box; text-align: center; padding: 26rpx 8rpx; margin-bottom: 20rpx; border-radius: 16rpx; background: #3a3a5c; font-size: 30rpx; }
+.opt.right { background: #2ecc71; color: #fff; }
+.opt.wrong { background: #e74c3c; color: #fff; }

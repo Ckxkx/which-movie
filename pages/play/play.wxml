@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="top">
+    <text>第 {{idx + 1}} / {{total}} 题 · {{q.type}}</text>
+    <text class="score">得分 {{score}}</text>
+  </view>
+  <view class="cards">
+    <view wx:for="{{q.lines}}" wx:key="index" class="card {{index < shown ? 'on' : ''}}">
+      <text wx:if="{{index < shown}}">“{{item}}”</text>
+      <text wx:else class="locked">第 {{index + 1}} 句 · 未揭晓</text>
+    </view>
+  </view>
+  <view class="options">
+    <view wx:for="{{q.options}}" wx:key="*this" data-opt="{{item}}" bindtap="pick"
+      class="opt {{answered && item === q.answer ? 'right' : ''}} {{answered && item === picked && item !== q.answer ? 'wrong' : ''}}">
+      {{item}}
+    </view>
+  </view>
+  <button wx:if="{{!answered && shown < 4}}" class="btn-ghost" bindtap="reveal">再看一句（-1 分）</button>
+  <button wx:if="{{answered}}" class="btn" bindtap="next">{{idx + 1 < total ? '下一题' : '看成绩'}}</button>
+</view>
