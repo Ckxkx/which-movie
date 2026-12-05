@@ -1,0 +1,20 @@
+<view class="container">
+  <view wx:if="{{!list.length}}" class="empty">
+    <view class="e-emoji">🎉</view>
+    <view class="e-t">错题本是空的</view>
+    <view class="e-s">答错的作品会自动收进来，答对一次就移出</view>
+  </view>
+  <block wx:else>
+    <view class="top">共 {{list.length}} 部待复习</view>
+    <view class="list">
+      <view wx:for="{{list}}" wx:key="answer" class="item card">
+        <view class="dot" style="background: {{item.color}}"></view>
+        <view class="m">
+          <view class="t">《{{item.answer}}》<text class="d">{{item.deckName}}</text></view>
+          <view class="s">{{item.lines[3]}}</view>
+        </view>
+      </view>
+    </view>
+    <button class="btn" bindtap="start">复习错题</button>
+  </block>
+</view>

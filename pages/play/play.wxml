@@ -1,20 +1,34 @@
-<view class="container">
-  <view class="top">
-    <text>第 {{idx + 1}} / {{total}} 题 · {{q.type}}</text>
-    <text class="score">得分 {{score}}</text>
+<view class="container" style="--c: {{color}}; --soft: {{soft}}">
+  <view class="head">
+    <view class="tag">{{deckName}}</view>
+    <view class="count">{{idx + 1}} / {{total}}</view>
   </view>
-  <view class="cards">
-    <view wx:for="{{q.lines}}" wx:key="index" class="card {{index < shown ? 'on' : ''}}">
-      <text wx:if="{{index < shown}}">“{{item}}”</text>
-      <text wx:else class="locked">第 {{index + 1}} 句 · 未揭晓</text>
+  <view class="prog"><view class="prog-in" style="width: {{(idx + (answered ? 1 : 0)) / total * 100}}%"></view></view>
+
+  <view class="board card">
+    <view class="hint">{{answered ? '' : '这些台词出自哪部' + (q.type && q.type.indexOf('影') > -1 ? '电影' : '作品') + '？'}}</view>
+    <view wx:for="{{q.lines}}" wx:key="index" class="line {{index < shown ? 'show' : ''}}">
+      <view class="no">{{index + 1}}</view>
+      <view wx:if="{{index < shown}}" class="txt">{{item}}</view>
+      <view wx:else class="txt mute">· · ·</view>
+    </view>
+    <view wx:if="{{answered}}" class="reveal {{right ? 'ok' : 'bad'}}">
+      <view class="rv-1">{{right ? '答对了 +' + gain : '差一点'}}</view>
+      <view class="rv-2">《{{q.answer}}》<text wx:if="{{q.year}}"> · {{q.year}}</text> · {{q.type}}</view>
     </view>
   </view>
-  <view class="options">
-    <view wx:for="{{q.options}}" wx:key="*this" data-opt="{{item}}" bindtap="pick"
-      class="opt {{answered && item === q.answer ? 'right' : ''}} {{answered && item === picked && item !== q.answer ? 'wrong' : ''}}">
+
+  <view class="opts">
+    <view wx:for="{{q.options}}" wx:key="*this" data-opt="{{item}}" bindtap="pick" hover-class="{{answered ? '' : 'press'}}"
+      class="opt {{answered && item === q.answer ? 'right' : ''}} {{answered && item === picked && item !== q.answer ? 'wrong' : ''}} {{answered && item !== q.answer && item !== picked ? 'dim' : ''}}">
       {{item}}
     </view>
   </view>
-  <button wx:if="{{!answered && shown < 4}}" class="btn-ghost" bindtap="reveal">再看一句（-1 分）</button>
-  <button wx:if="{{answered}}" class="btn" bindtap="next">{{idx + 1 < total ? '下一题' : '看成绩'}}</button>
+
+  <view class="foot">
+    <view wx:if="{{!answered}}" class="more {{shown >= 4 ? 'off' : ''}}" bindtap="reveal">
+      {{shown < 4 ? '再看一句 · 这题最多 ' + (4 - shown) + ' 分' : '台词已全部揭晓'}}
+    </view>
+    <button wx:else class="btn" bindtap="next">{{idx + 1 < total ? '下一张' : '看看成绩'}}</button>
+  </view>
 </view>

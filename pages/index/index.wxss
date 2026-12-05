@@ -1,6 +1,23 @@
-.home { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.logo { font-size: 120rpx; }
-.title { font-size: 64rpx; font-weight: 800; margin-top: 16rpx; }
-.sub { font-size: 28rpx; color: #b8b8cc; margin-top: 16rpx; }
-.best { margin-top: 48rpx; color: #ffb400; font-size: 32rpx; }
-.rule { margin-top: 40rpx; font-size: 24rpx; color: #8888a0; }
+.hello { padding: 16rpx 8rpx 32rpx; }
+.h1 { font-size: 52rpx; font-weight: 700; letter-spacing: 1rpx; }
+.h2 { font-size: 28rpx; color: var(--sub); margin-top: 8rpx; }
+.stats { display: flex; align-items: center; padding: 32rpx 16rpx; }
+.stat { flex: 1; text-align: center; }
+.num { font-size: 44rpx; font-weight: 700; }
+.pct { font-size: 26rpx; margin-left: 2rpx; }
+.lab { font-size: 24rpx; color: var(--sub); margin-top: 6rpx; }
+.sep { width: 2rpx; height: 56rpx; background: var(--line); }
+.sec { display: flex; align-items: baseline; justify-content: space-between; margin: 48rpx 8rpx 20rpx; font-size: 34rpx; font-weight: 700; }
+.sec-sub { font-size: 24rpx; color: var(--sub); font-weight: 400; }
+.decks { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.deck { width: 48.5%; box-sizing: border-box; padding: 28rpx; margin-bottom: 22rpx; }
+.deck-icon { width: 80rpx; height: 80rpx; border-radius: 24rpx; display: flex; align-items: center; justify-content: center; font-size: 44rpx; }
+.deck-name { font-size: 32rpx; font-weight: 700; margin-top: 20rpx; }
+.deck-desc { font-size: 22rpx; color: var(--sub); margin-top: 6rpx; line-height: 1.45; height: 64rpx; overflow: hidden; }
+.bar { height: 10rpx; border-radius: 6rpx; background: var(--line); margin-top: 20rpx; overflow: hidden; }
+.bar-in { height: 100%; border-radius: 6rpx; transition: width .4s; }
+.deck-meta { font-size: 22rpx; color: var(--sub); margin-top: 12rpx; }
+.review { display: flex; align-items: center; justify-content: space-between; padding: 32rpx 36rpx; margin-top: 10rpx; }
+.rv-t { font-size: 32rpx; font-weight: 700; }
+.rv-s { font-size: 24rpx; color: var(--sub); margin-top: 6rpx; }
+.rv-arrow { font-size: 48rpx; color: var(--sub); }

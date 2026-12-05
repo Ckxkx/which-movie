@@ -1,7 +1,23 @@
-<view class="container res">
-  <view class="big">{{score}} 分</view>
-  <view class="line">答对 {{correct}} / {{total}} 题</view>
-  <view class="rank">{{rank}}</view>
+<view class="container" style="--c: {{r.color}}">
+  <view class="hero card">
+    <view class="badge">{{rank.emoji}}</view>
+    <view class="rank">{{rank.title}}</view>
+    <view class="score">{{r.score}}<text class="unit"> 分</text></view>
+    <view class="meta">{{r.deckName}} · 答对 {{correct}} / {{r.total}}</view>
+  </view>
+
+  <view class="sec">本轮回顾</view>
+  <view class="list card">
+    <view wx:for="{{r.log}}" wx:key="answer" class="row">
+      <view class="mark {{item.right ? 'ok' : 'bad'}}">{{item.right ? '✓' : '✕'}}</view>
+      <view class="row-m">
+        <view class="row-t">《{{item.answer}}》</view>
+        <view class="row-s">{{item.first}}</view>
+      </view>
+    </view>
+  </view>
+
   <button class="btn" open-type="share">发到群里考考朋友</button>
-  <button class="btn-ghost" bindtap="again">再来一局</button>
+  <button class="btn-ghost" bindtap="again">再刷一组</button>
+  <view class="home" bindtap="home">回到词书</view>
 </view>

@@ -1,8 +1,35 @@
-<view class="container home">
-  <view class="logo">🎬</view>
-  <view class="title">猜影视卡</view>
-  <view class="sub">四句台词，一句一句揭晓，越早猜中分越高</view>
-  <view class="best">最高分：{{best}}</view>
-  <button class="btn" bindtap="start">开始挑战</button>
-  <view class="rule">第 1 句猜中 4 分，第 2 句 3 分，第 3 句 2 分，第 4 句 1 分</view>
+<view class="container">
+  <view class="hello">
+    <view class="h1">今天刷几张？</view>
+    <view class="h2">一句台词，认出一部剧</view>
+  </view>
+
+  <view class="stats card">
+    <view class="stat"><view class="num">{{stats.streak}}</view><view class="lab">连续天数</view></view>
+    <view class="sep"></view>
+    <view class="stat"><view class="num">{{stats.total}}</view><view class="lab">累计刷题</view></view>
+    <view class="sep"></view>
+    <view class="stat"><view class="num">{{acc}}<text class="pct">%</text></view><view class="lab">正确率</view></view>
+  </view>
+
+  <view class="sec">
+    <text>词书</text><text class="sec-sub">{{totalItems}} 部作品</text>
+  </view>
+  <view class="decks">
+    <view wx:for="{{decks}}" wx:key="id" class="deck card" hover-class="press" data-id="{{item.id}}" bindtap="openDeck">
+      <view class="deck-icon" style="background: {{item.soft}}">{{item.emoji}}</view>
+      <view class="deck-name">{{item.name}}</view>
+      <view class="deck-desc">{{item.desc}}</view>
+      <view class="bar"><view class="bar-in" style="width: {{item.pct}}%; background: {{item.color}}"></view></view>
+      <view class="deck-meta">已掌握 {{item.done}}/{{item.count}}</view>
+    </view>
+  </view>
+
+  <view class="review card" hover-class="press" bindtap="openReview">
+    <view class="rv-l">
+      <view class="rv-t">📒 错题本</view>
+      <view class="rv-s">{{wrongCount ? wrongCount + ' 部待复习' : '暂时没有错题，厉害'}}</view>
+    </view>
+    <view class="rv-arrow">›</view>
+  </view>
 </view>

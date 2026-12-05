@@ -1,0 +1,11 @@
+.empty { text-align: center; padding-top: 200rpx; }
+.e-emoji { font-size: 100rpx; }
+.e-t { font-size: 34rpx; font-weight: 700; margin-top: 20rpx; }
+.e-s { font-size: 26rpx; color: var(--sub); margin-top: 12rpx; }
+.top { font-size: 26rpx; color: var(--sub); margin: 0 8rpx 20rpx; }
+.item { display: flex; align-items: center; padding: 28rpx; margin-bottom: 18rpx; }
+.dot { width: 16rpx; height: 16rpx; border-radius: 8rpx; margin-right: 22rpx; flex-shrink: 0; }
+.m { flex: 1; min-width: 0; }
+.t { font-size: 30rpx; font-weight: 600; }
+.d { font-size: 22rpx; color: var(--sub); font-weight: 400; margin-left: 10rpx; }
+.s { font-size: 24rpx; color: var(--sub); margin-top: 6rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

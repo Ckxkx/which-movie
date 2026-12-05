@@ -1,10 +1,11 @@
 {
-  "pages": ["pages/index/index", "pages/play/play", "pages/result/result"],
+  "pages": ["pages/index/index", "pages/play/play", "pages/result/result", "pages/review/review"],
   "window": {
     "navigationBarTitleText": "猜影视卡",
-    "navigationBarBackgroundColor": "#1b1b2f",
-    "navigationBarTextStyle": "white",
-    "backgroundColor": "#1b1b2f"
+    "navigationBarBackgroundColor": "#F7F3EC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F3EC",
+    "backgroundTextStyle": "dark"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

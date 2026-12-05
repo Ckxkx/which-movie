@@ -1,4 +1,17 @@
-.res { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.big { font-size: 120rpx; font-weight: 800; color: #ffb400; }
-.line { font-size: 32rpx; margin-top: 16rpx; }
-.rank { font-size: 36rpx; margin-top: 32rpx; }
+.hero { text-align: center; padding: 56rpx 32rpx 48rpx; }
+.badge { font-size: 96rpx; }
+.rank { font-size: 34rpx; font-weight: 700; margin-top: 12rpx; }
+.score { font-size: 104rpx; font-weight: 800; color: var(--c); margin-top: 8rpx; font-variant-numeric: tabular-nums; }
+.unit { font-size: 32rpx; color: var(--sub); font-weight: 400; }
+.meta { font-size: 26rpx; color: var(--sub); }
+.sec { font-size: 30rpx; font-weight: 700; margin: 44rpx 8rpx 18rpx; }
+.list { padding: 8rpx 28rpx; }
+.row { display: flex; align-items: center; padding: 22rpx 0; border-top: 2rpx solid var(--line); }
+.row:first-child { border-top: none; }
+.mark { width: 44rpx; height: 44rpx; border-radius: 22rpx; color: #fff; font-size: 24rpx; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 20rpx; }
+.mark.ok { background: var(--ok); }
+.mark.bad { background: var(--bad); }
+.row-m { flex: 1; min-width: 0; }
+.row-t { font-size: 30rpx; font-weight: 600; }
+.row-s { font-size: 24rpx; color: var(--sub); margin-top: 4rpx; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home { text-align: center; color: var(--sub); font-size: 28rpx; margin-top: 32rpx; }
